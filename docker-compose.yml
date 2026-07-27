@@ -86,7 +86,7 @@ services:
   # Schema Service (FAISS-based table recommendations)
   # Note: Database schema is now managed by Nexus migrations (nexus/db/migrations/)
   schema-service:
-    image: actyze/dashboard-schema-service:${SCHEMA_SERVICE_VERSION:-latest}
+    image: actyze/dashboard-schema-service:${SCHEMA_SERVICE_VERSION:-0.1.0}
     container_name: dashboard-schema-service
     ports:
       - "8001:8000"
@@ -138,7 +138,7 @@ services:
 
   # Nexus Service (Main FastAPI Backend)
   nexus:
-    image: actyze/dashboard-nexus:${NEXUS_VERSION:-latest}
+    image: actyze/dashboard-nexus:${NEXUS_VERSION:-0.1.0}
     container_name: dashboard-nexus
     ports:
       - "8000:8000"
@@ -220,7 +220,7 @@ services:
 
   # Frontend Service
   frontend:
-    image: actyze/dashboard-frontend:${FRONTEND_VERSION:-latest}
+    image: actyze/dashboard-frontend:${FRONTEND_VERSION:-0.1.0}
     container_name: dashboard-frontend
     ports:
       - "3000:80"
@@ -254,7 +254,7 @@ services:
 
   # XGBoost Worker — tabular classification + regression
   prediction-worker-xgboost:
-    image: actyze/prediction-worker-xgboost:${PREDICTION_XGBOOST_VERSION:-latest}
+    image: actyze/prediction-worker-xgboost:${PREDICTION_XGBOOST_VERSION:-0.1.0}
     container_name: prediction-worker-xgboost
     ports:
       - "8401:8400"
@@ -279,7 +279,7 @@ services:
 
   # LightGBM Worker — tabular classification + regression
   prediction-worker-lightgbm:
-    image: actyze/prediction-worker-lightgbm:${PREDICTION_LIGHTGBM_VERSION:-latest}
+    image: actyze/prediction-worker-lightgbm:${PREDICTION_LIGHTGBM_VERSION:-0.1.0}
     container_name: prediction-worker-lightgbm
     ports:
       - "8402:8400"
@@ -304,7 +304,7 @@ services:
 
   # AutoGluon TimeSeries Worker — forecasting (large image, enable when needed)
   prediction-worker-autogluon:
-    image: actyze/prediction-worker-autogluon:${PREDICTION_AUTOGLUON_VERSION:-latest}
+    image: actyze/prediction-worker-autogluon:${PREDICTION_AUTOGLUON_VERSION:-0.1.0}
     container_name: prediction-worker-autogluon
     ports:
       - "8403:8400"

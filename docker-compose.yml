@@ -86,7 +86,7 @@ services:
   # Schema Service (FAISS-based table recommendations)
   # Note: Database schema is now managed by Nexus migrations (nexus/db/migrations/)
   schema-service:
-    image: actyze/dashboard-schema-service:${SCHEMA_SERVICE_VERSION:-0.1.0}
+    image: actyze/dashboard-schema-service:${SCHEMA_SERVICE_VERSION:-0.1.1}
     container_name: dashboard-schema-service
     ports:
       - "8001:8000"
@@ -127,7 +127,7 @@ services:
         reservations:
           memory: 1G  # Soft limit: guarantee this amount on startup
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status==200 else 1)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -138,7 +138,7 @@ services:
 
   # Nexus Service (Main FastAPI Backend)
   nexus:
-    image: actyze/dashboard-nexus:${NEXUS_VERSION:-0.1.0}
+    image: actyze/dashboard-nexus:${NEXUS_VERSION:-0.1.1}
     container_name: dashboard-nexus
     ports:
       - "8000:8000"
@@ -207,7 +207,7 @@ services:
         reservations:
           memory: 512M
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status==200 else 1)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -220,10 +220,10 @@ services:
 
   # Frontend Service
   frontend:
-    image: actyze/dashboard-frontend:${FRONTEND_VERSION:-0.1.0}
+    image: actyze/dashboard-frontend:${FRONTEND_VERSION:-0.1.1}
     container_name: dashboard-frontend
     ports:
-      - "3000:80"
+      - "3000:8080"
     environment:
       REACT_APP_EXECUTE_TIMEOUT_SECONDS: ${EXECUTE_TIMEOUT_SECONDS:-120}
     depends_on:
@@ -236,7 +236,7 @@ services:
         reservations:
           memory: 128M
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:80 || exit 1"]
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -254,7 +254,7 @@ services:
 
   # XGBoost Worker — tabular classification + regression
   prediction-worker-xgboost:
-    image: actyze/prediction-worker-xgboost:${PREDICTION_XGBOOST_VERSION:-0.1.0}
+    image: actyze/prediction-worker-xgboost:${PREDICTION_XGBOOST_VERSION:-0.1.1}
     container_name: prediction-worker-xgboost
     ports:
       - "8401:8400"
@@ -266,7 +266,7 @@ services:
         reservations:
           memory: 256M
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8400/health || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8400/health', timeout=5).status==200 else 1)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -279,7 +279,7 @@ services:
 
   # LightGBM Worker — tabular classification + regression
   prediction-worker-lightgbm:
-    image: actyze/prediction-worker-lightgbm:${PREDICTION_LIGHTGBM_VERSION:-0.1.0}
+    image: actyze/prediction-worker-lightgbm:${PREDICTION_LIGHTGBM_VERSION:-0.1.1}
     container_name: prediction-worker-lightgbm
     ports:
       - "8402:8400"
@@ -291,7 +291,7 @@ services:
         reservations:
           memory: 256M
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8400/health || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8400/health', timeout=5).status==200 else 1)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -304,7 +304,7 @@ services:
 
   # AutoGluon TimeSeries Worker — forecasting (large image, enable when needed)
   prediction-worker-autogluon:
-    image: actyze/prediction-worker-autogluon:${PREDICTION_AUTOGLUON_VERSION:-0.1.0}
+    image: actyze/prediction-worker-autogluon:${PREDICTION_AUTOGLUON_VERSION:-0.1.1}
     container_name: prediction-worker-autogluon
     ports:
       - "8403:8400"
@@ -318,7 +318,7 @@ services:
         reservations:
           memory: 2G
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8400/health || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8400/health', timeout=5).status==200 else 1)\" || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5

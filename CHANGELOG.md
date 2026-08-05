@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased] - Actyze 0.1.1 compatibility
+
+### Changed
+
+- Default image versions pinned to Actyze **0.1.1** (was 0.1.0).
+- Frontend port mapping is now `3000:8080`. The frontend container runs as an
+  unprivileged user in 0.1.1 and cannot bind a port below 1024. The published
+  port is unchanged, so the dashboard is still reached at
+  `http://localhost:3000`.
+- Health checks for `nexus`, `schema-service` and the three prediction workers
+  now use a Python stdlib request instead of `curl`, which 0.1.1 removed from
+  those images. The frontend health check uses `wget`, which its base image
+  provides.
+
+### Fixed
+
+- **The 0.1.0 prediction worker images do not start.** All three fail on import
+  with `ImportError: cannot import name 'configure_logging'`, so anyone running
+  the previous default had three containers restarting continuously. Fixed by
+  the version bump.
+
+### Upgrading
+
+Pull the new images and recreate:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+If you pinned versions in your own `.env`, update them to `0.1.1`. Full detail
+at
+[docs.actyze.io/docs/releases/upgrading](https://docs.actyze.io/docs/releases/upgrading).
+
+---
+
 ## [1.0.0] - 2026-02-03
 
 ### Added
